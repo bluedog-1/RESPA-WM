@@ -47,8 +47,7 @@ Run all tasks from the repository root. The default cost is dense. PointMaze use
 
 ```bash
 export WANDB_MODE=disabled
-python plan.py --config-name plan_point_maze.yaml model_name=respa_point_maze \
-  n_plot_samples=0 planner.max_iter=6 planner.sub_planner.eval_every=10
+python plan.py --config-name plan_point_maze.yaml
 python plan.py --config-name plan_pusht.yaml
 python plan.py --config-name plan_wall.yaml
 python plan.py --config-name plan_rope.yaml
