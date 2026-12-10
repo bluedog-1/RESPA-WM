@@ -1,0 +1,62 @@
+{
+  "ddpwm_point_maze": {
+    "asset": "ddp-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/ddpwm_point_maze/checkpoints/model_latest.pth",
+    "sha256": "fa3106518bfff3506bf9e1b62ca8ad2a11b632e26537772a47ffd7a962773e3b",
+    "bytes": 98707983
+  },
+  "ddpwm_pusht": {
+    "asset": "ddp-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/ddpwm_pusht/checkpoints/model_latest.pth",
+    "sha256": "7ebe5272f92c6ba597a322f45d511408fe564d7e39f1e47a51965f0a6c7329fb",
+    "bytes": 98707811
+  },
+  "ddpwm_wall": {
+    "asset": "ddp-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/ddpwm_wall/checkpoints/model_latest.pth",
+    "sha256": "f5b4898caff8e95e47426c5aa4ab37c5e1a2b4a0c23c884d1134f3d58cfb70a4",
+    "bytes": 95447284
+  },
+  "ddpwm_rope": {
+    "asset": "ddp-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/ddpwm_rope/checkpoints/model_latest.pth",
+    "sha256": "6e2e7708084c359c38d1ac71683917e7f5a8383fc0b1f06774b07205c51b377f",
+    "bytes": 95446964
+  },
+  "ddpwm_granular": {
+    "asset": "ddp-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/ddpwm_granular/checkpoints/model_latest.pth",
+    "sha256": "136f44a709bbdbf79249c1ac78471624af84ba985a50f23d405451fcbf74cdc4",
+    "bytes": 95446964
+  },
+  "point_maze": {
+    "asset": "dino-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/point_maze/checkpoints/model_latest.pth",
+    "sha256": "78c654baede0e9289b751e9ad251839b8045a6074cc1ec23ab54caaf11a25700",
+    "bytes": 377930533
+  },
+  "pusht": {
+    "asset": "dino-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/pusht/checkpoints/model_latest.pth",
+    "sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+    "bytes": 377929744
+  },
+  "wall_single": {
+    "asset": "dino-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/wall_single/checkpoints/model_latest.pth",
+    "sha256": "8441971becdae934fe08de5b163398390a32f6fe1fb0a8df113290e2468e142b",
+    "bytes": 368656057
+  },
+  "dinowm_rope": {
+    "asset": "dino-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/dinowm_rope/checkpoints/model_latest.pth",
+    "sha256": "8d3444c442e766a3c316ff9b0e73fd1de7e9d5e9a933fab1f8c50ba48beac65c",
+    "bytes": 127719831
+  },
+  "dinowm_granular": {
+    "asset": "dino-wm-baseline-checkpoints.tar",
+    "path": "checkpoints/outputs/dinowm_granular/checkpoints/model_latest.pth",
+    "sha256": "49020010500503f0b1c4c9e383f28458829da9e37592518253d87be2e2a06a80",
+    "bytes": 127720087
+  }
+}

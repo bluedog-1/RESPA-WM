@@ -58,6 +58,10 @@ Set `planner.sub_planner.use_cost_mask=true` to evaluate the masked Push-T, Wall
 
 Training and planning load model classes from `models/`. The DDP-WM-derived planner code lives in `planning/` and the PyFleX execution changes live in `env/deformable_env/`.
 
+## Baseline reproduction
+
+[Reproduce the DINO-WM and DDP-WM results](BASELINES.md) with the archived evaluation code, released checkpoints, and task-specific commands.
+
 ## Acknowledgements
 
 The training code and PointMaze planning build on [DINO-WM](https://github.com/gaoyuezhou/dino_wm). The benchmark planners in `planning/` build on [DDP-WM](https://github.com/HCPLab-SYSU/DDP-WM). Upstream notices are included alongside the respective source files.
