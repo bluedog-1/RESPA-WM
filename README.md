@@ -8,13 +8,13 @@ Selected closed-loop examples at model steps 5, 10, and 15. [Fast-token visualiz
 
 ## Installation
 
-Use the [DINO-WM setup instructions](https://github.com/gaoyuezhou/dino_wm#installation) for PyTorch, MuJoCo and the optional PyFleX bindings. Rope and Granular require the bindings. The evaluation adapters were developed with Python 3.10 and PyTorch 2.6. See `environment.yaml` for the inherited DINO-WM environment and `ddpwm_eval/requirements.txt` for the additional planning stack.
+Use the [DINO-WM setup instructions](https://github.com/gaoyuezhou/dino_wm#installation) for PyTorch, MuJoCo and the optional PyFleX bindings. Rope and Granular require the bindings. The evaluation adapters were developed with Python 3.10 and PyTorch 2.6. See `environment.yaml` for the inherited DINO-WM environment.
 
 Download the [DINO-WM datasets](https://osf.io/bmw48/) and set `DATASET_DIR` to the absolute path containing `point_maze`, `pusht_noise`, `wall_single` and `deformable`. When using PyFleX, export the compiled binding and SDL library paths as described upstream.
 
 ## Checkpoints
 
-Download `respa-wm-checkpoints.tar` from [GitHub Releases](https://github.com/bluedog-1/RESPA-WM/releases) and extract it in the repository root. It contains `checkpoints/outputs/respa_<task>/hydra.yaml` and `checkpoints/outputs/respa_<task>/checkpoints/model_latest.pth`. Each file retains the original checkpoint bytes from the selected epoch. [Checkpoint manifest and SHA-256](checkpoint_manifest.json).
+Download `respa-wm-checkpoints.tar` from [GitHub Releases](https://github.com/bluedog-1/RESPA-WM/releases/tag/v0.1.0) and extract it in the repository root. It contains `checkpoints/outputs/respa_<task>/hydra.yaml` and `checkpoints/outputs/respa_<task>/checkpoints/model_latest.pth`. Each file retains the original checkpoint bytes from the selected epoch. [Checkpoint manifest and SHA-256](checkpoint_manifest.json).
 
 | Task | Epoch | Learning rate | History frames |
 | --- | ---: | --- | ---: |
@@ -43,32 +43,22 @@ The released Push-T checkpoint uses the logged learning-rate switch after Ep 5. 
 
 ## Evaluate
 
-Run PointMaze from the repository root. The four commands inside the subshell use the DDP-WM planning stack with RESPA as the dynamics model.
+Run all tasks from the repository root. The default cost is dense. PointMaze uses the DINO-WM planning configuration from the main table. Push-T, Wall, Rope, and Granular use the DDP-WM-derived benchmark configurations.
 
 ```bash
 export WANDB_MODE=disabled
-ckpts="$PWD/checkpoints"
-python plan.py --config-name plan_point_maze.yaml \
-  "ckpt_base_path=$ckpts" model_name=respa_point_maze \
+python plan.py --config-name plan_point_maze.yaml model_name=respa_point_maze \
   n_plot_samples=0 planner.max_iter=6 planner.sub_planner.eval_every=10
-
-(
-  cd ddpwm_eval
-  python eval_respa.py --config-name plan_pusht.yaml \
-    "ckpt_base_path=$ckpts" planner.sub_planner.use_cost_mask=false
-  python eval_respa.py --config-name plan_wall.yaml \
-    "ckpt_base_path=$ckpts" planner.sub_planner.use_cost_mask=false
-  python evaluate_deformable.py --config-name plan_rope.yaml \
-    "ckpt_base_path=$ckpts" goal_source=dset +allow_dset=true \
-    planner.sub_planner.use_cost_mask=false
-  python evaluate_deformable.py --config-name plan_granular.yaml \
-    "ckpt_base_path=$ckpts" goal_source=dset +allow_dset=true \
-    planner.sub_planner.use_cost_mask=false
-)
+python plan.py --config-name plan_pusht.yaml
+python plan.py --config-name plan_wall.yaml
+python plan.py --config-name plan_rope.yaml
+python plan.py --config-name plan_granular.yaml
 ```
 
-For the masked Push-T, Wall, and Granular conditions, set `planner.sub_planner.use_cost_mask=true`. Rope and Granular report the lowest batch-mean Chamfer distance across the three MPC rounds. The Rope main-table result averages five independent executions with the same planning seed of 99. The continuous simulator advances each execution from its last state.
+Set `planner.sub_planner.use_cost_mask=true` to evaluate the masked Push-T, Wall, or Granular conditions. Rope and Granular use `goal_source=dset` and continuous PyFleX execution. Report the lowest batch-mean Chamfer distance across the three MPC rounds. The main-table Rope result averages five independent executions with the same planning seed of 99.
+
+Training and planning load model classes from `models/`. The DDP-WM-derived planner code lives in `planning/` and the PyFleX execution changes live in `env/deformable_env/`.
 
 ## Acknowledgements
 
-The training code and PointMaze planning build on [DINO-WM](https://github.com/gaoyuezhou/dino_wm). The planning adapters in `ddpwm_eval/` build on [DDP-WM](https://github.com/HCPLab-SYSU/DDP-WM). Upstream notices are included alongside the respective source files.
+The training code and PointMaze planning build on [DINO-WM](https://github.com/gaoyuezhou/dino_wm). The benchmark planners in `planning/` build on [DDP-WM](https://github.com/HCPLab-SYSU/DDP-WM). Upstream notices are included alongside the respective source files.

@@ -52,8 +52,9 @@ resize_transform = transforms.Resize((224, 224))
 TRANSFORM = resize_transform
     
 class WallEnvWrapper(DotWall):
-    def __init__(self, rng=42, wall_config=DEFAULT_CFG, fix_wall=True, cross_wall=False, fix_wall_location=32, fix_door_location=10, device='cpu', **kwargs):
+    def __init__(self, rng=42, wall_config=DEFAULT_CFG, fix_wall=True, cross_wall=False, fix_wall_location=32, fix_door_location=10, device='cpu', refresh_wall_bounds=True, **kwargs):
         super().__init__(rng, wall_config, fix_wall, cross_wall, fix_wall_location=fix_wall_location, fix_door_location=fix_door_location, device=device,**kwargs)
+        self.refresh_wall_bounds = refresh_wall_bounds
         self.action_dim = ENV_ACTION_DIM
         self.transform = TRANSFORM
 
@@ -77,8 +78,9 @@ class WallEnvWrapper(DotWall):
         layouts, other_layouts = generate_wall_layouts(self.wall_config)
         self.layouts = layouts
         self.wall_x, self.hole_y = self._generate_wall()
-        self.left_wall_x = self.wall_x - self.wall_config.wall_width // 2
-        self.right_wall_x = self.wall_x + self.wall_config.wall_width // 2
+        if self.refresh_wall_bounds:
+            self.left_wall_x = self.wall_x - self.wall_config.wall_width // 2
+            self.right_wall_x = self.wall_x + self.wall_config.wall_width // 2
 
     def prepare(self, seed, init_state):
         """

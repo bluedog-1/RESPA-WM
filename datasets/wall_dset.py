@@ -115,6 +115,7 @@ def load_wall_slice_train_val(
     num_hist=0,
     num_pred=0,
     frameskip=0,
+    reuse_train_stats=True,
 ):  
     if split_mode == "random":
         dset = WallDataset(
@@ -140,18 +141,19 @@ def load_wall_slice_train_val(
             n_rollout=n_rollout,
             transform=transform,
             data_path=data_path + "/val",
-            normalize_action=False,
+            normalize_action=normalize_action and not reuse_train_stats,
         )
-        # Always reuse training normalization stats for validation & planning
-        dset_val.action_mean = dset_train.action_mean
-        dset_val.action_std = dset_train.action_std
-        dset_val.state_mean = dset_train.state_mean
-        dset_val.state_std = dset_train.state_std
-        dset_val.proprio_mean = dset_train.proprio_mean
-        dset_val.proprio_std = dset_train.proprio_std
-        if normalize_action:
-            dset_val.actions = (dset_val.actions - dset_val.action_mean) / dset_val.action_std
-            dset_val.proprios = (dset_val.proprios - dset_val.proprio_mean) / dset_val.proprio_std
+        if reuse_train_stats:
+            # Always reuse training normalization stats for validation & planning
+            dset_val.action_mean = dset_train.action_mean
+            dset_val.action_std = dset_train.action_std
+            dset_val.state_mean = dset_train.state_mean
+            dset_val.state_std = dset_train.state_std
+            dset_val.proprio_mean = dset_train.proprio_mean
+            dset_val.proprio_std = dset_train.proprio_std
+            if normalize_action:
+                dset_val.actions = (dset_val.actions - dset_val.action_mean) / dset_val.action_std
+                dset_val.proprios = (dset_val.proprios - dset_val.proprio_mean) / dset_val.proprio_std
         num_frames = num_hist + num_pred
         train_slices = TrajSlicerDataset(dset_train, num_frames, frameskip)
         val_slices = TrajSlicerDataset(dset_val, num_frames, frameskip)

@@ -353,23 +353,23 @@ class PlanWorkspace:
         return logs
 
 
-def load_ckpt(snapshot_path, device):
+def load_ckpt(snapshot_path, device, load_decoder=True):
     with snapshot_path.open("rb") as f:
         payload = torch.load(f, map_location=device, weights_only=False)
     loaded_keys = []
     result = {}
     for k, v in payload.items():
-        if k in ALL_MODEL_KEYS:
+        if k in ALL_MODEL_KEYS and (load_decoder or k != "decoder"):
             loaded_keys.append(k)
             result[k] = v.to(device)
     result["epoch"] = payload["epoch"]
     return result
 
 
-def load_model(model_ckpt, train_cfg, num_action_repeat, device):
+def load_model(model_ckpt, train_cfg, num_action_repeat, device, load_decoder=True):
     result = {}
     if model_ckpt.exists():
-        result = load_ckpt(model_ckpt, device)
+        result = load_ckpt(model_ckpt, device, load_decoder=load_decoder)
         print(f"Resuming from epoch {result['epoch']}: {model_ckpt}")
 
     if "encoder" not in result:
@@ -379,7 +379,7 @@ def load_model(model_ckpt, train_cfg, num_action_repeat, device):
     if "predictor" not in result:
         raise ValueError("Predictor not found in model checkpoint")
 
-    if train_cfg.has_decoder and "decoder" not in result:
+    if load_decoder and train_cfg.has_decoder and "decoder" not in result:
         base_path = os.path.dirname(os.path.abspath(__file__))
         if train_cfg.env.decoder_path is not None:
             decoder_path = os.path.join(base_path, train_cfg.env.decoder_path)
@@ -393,7 +393,7 @@ def load_model(model_ckpt, train_cfg, num_action_repeat, device):
                 "Decoder path not found in model checkpoint \
                                 and is not provided in config"
             )
-    elif not train_cfg.has_decoder:
+    elif not load_decoder or not train_cfg.has_decoder:
         result["decoder"] = None
 
     model = hydra.utils.instantiate(
@@ -511,8 +511,15 @@ def main(cfg: OmegaConf):
         cfg["saved_folder"] = os.getcwd()
         log.info(f"Planning result saved dir: {cfg['saved_folder']}")
     cfg_dict = cfg_to_dict(cfg)
+    if cfg_dict.get("evaluation_protocol") == "benchmark":
+        from planning.benchmark import planning_main as benchmark_main
+
+        cfg_dict["ckpt_base_path"] = hydra.utils.to_absolute_path(cfg_dict["ckpt_base_path"])
+        cfg_dict["wandb_logging"] = bool(cfg_dict.get("wandb_logging", False))
+        return benchmark_main(cfg_dict, load_model)
+
     cfg_dict["wandb_logging"] = True
-    planning_main(cfg_dict)
+    return planning_main(cfg_dict)
 
 
 if __name__ == "__main__":
