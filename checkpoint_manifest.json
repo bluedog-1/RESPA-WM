@@ -1,0 +1,42 @@
+{
+  "point_maze": {
+    "epoch": 2,
+    "learning_rate": "5e-4",
+    "history": 3,
+    "file": "checkpoints/outputs/respa_point_maze/checkpoints/model_latest.pth",
+    "bytes": 67500656,
+    "sha256": "887edb3b59eae6e32fe820ade8a608ccea0e09a41d2b514fa8834e4edfb9e45f"
+  },
+  "pusht": {
+    "epoch": 7,
+    "learning_rate": "5e-4 -> 2e-4",
+    "history": 3,
+    "file": "checkpoints/outputs/respa_pusht/checkpoints/model_latest.pth",
+    "bytes": 69897958,
+    "sha256": "d48cd972c8bc151b6506b85411593d26f3eed89339e2a10de3f793c1a44edee6"
+  },
+  "wall": {
+    "epoch": 53,
+    "learning_rate": "5e-4",
+    "history": 1,
+    "file": "checkpoints/outputs/respa_wall/checkpoints/model_latest.pth",
+    "bytes": 64980149,
+    "sha256": "3225ac70ee783cb684192c5c16ae11f6971949f9fc6c6a2b6eb34b3ef04ee886"
+  },
+  "rope": {
+    "epoch": 91,
+    "learning_rate": "5e-4",
+    "history": 1,
+    "file": "checkpoints/outputs/respa_rope/checkpoints/model_latest.pth",
+    "bytes": 64972405,
+    "sha256": "1940a5d2f2eb39399f434f757f14d40f348d0e424e4a2352c84bbbfb59986c24"
+  },
+  "granular": {
+    "epoch": 26,
+    "learning_rate": "5e-4",
+    "history": 1,
+    "file": "checkpoints/outputs/respa_granular/checkpoints/model_latest.pth",
+    "bytes": 64971893,
+    "sha256": "dbd41bdf22123073e4faf2e5fb4138037b1cc42b8983086a6169380bcb28e6ec"
+  }
+}

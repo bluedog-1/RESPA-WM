@@ -1,0 +1,9 @@
+__pycache__
+*.pyc
+outputs
+plan_outputs
+
+/checkpoints/
+/plan_outputs/
+__pycache__/
+*.pyc

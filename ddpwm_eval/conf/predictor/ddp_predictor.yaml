@@ -1,0 +1,2 @@
+_target_: models.ddp_predictor.DDP_Predictor
+# The training stage comes from model.training_stage and the per-environment settings from conf/motion.
