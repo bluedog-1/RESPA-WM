@@ -54,7 +54,7 @@ python plan.py --config-name plan_rope.yaml
 python plan.py --config-name plan_granular.yaml
 ```
 
-Set `planner.sub_planner.use_cost_mask=true` to evaluate the masked Push-T, Wall, or Granular conditions. Rope and Granular use `goal_source=dset` and continuous PyFleX execution. Report the lowest batch-mean Chamfer distance across the three MPC rounds. The main-table Rope result averages five independent executions with the same planning seed of 99.
+Set `planner.sub_planner.use_cost_mask=true` to evaluate the masked Push-T, Wall, or Granular conditions. Rope and Granular default to `goal_source=dset` and generate tasks from the validation dataset for continuous PyFleX execution. Granular runs once per model and mask setting. Report the lowest batch-mean Chamfer distance across the three MPC rounds. The main-table Rope result averages five independent executions with the same planning seed of 99.
 
 Training and planning load model classes from `models/`. The DDP-WM-derived planner code lives in `planning/` and the PyFleX execution changes live in `env/deformable_env/`.
 

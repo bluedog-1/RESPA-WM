@@ -40,15 +40,15 @@ done
 
 ## Rope and Granular
 
-From `baseline-code/DDP-WM`, run the same continuous evaluation entry point for both baselines. `+baseline=dino` selects the retrained DINO-WM checkpoint. The default selects the published DDP-WM checkpoint.
+From `baseline-code/DDP-WM`, run the same continuous evaluation entry point for both baselines. The Rope and Granular configs default to `goal_source=dset` and generate tasks from the validation dataset. The commands below use these defaults. Rope repeats each model five times at seed 99. Granular runs once per model and mask setting. `+baseline=dino` selects the retrained DINO-WM checkpoint. The default selects the published DDP-WM checkpoint.
 
 ```bash
 for model in dino ddp; do
   for repeat in 1 2 3 4 5; do
-    python evaluate_flex.py --config-name plan_rope.yaml ckpt_base_path="$BASELINE_CKPTS" "hydra.run.dir=plan_outputs/rope-$model-$repeat" +baseline="$model" goal_source=dset seed=99 n_evals=10 planner.max_iter=3 planner.sub_planner.opt_steps=10 planner.sub_planner.use_cost_mask=false
+    python evaluate_flex.py --config-name plan_rope.yaml ckpt_base_path="$BASELINE_CKPTS" "hydra.run.dir=plan_outputs/rope-$model-$repeat" +baseline="$model" seed=99 n_evals=10 planner.max_iter=3 planner.sub_planner.opt_steps=10 planner.sub_planner.use_cost_mask=false
   done
   for mask in false true; do
-    python evaluate_flex.py --config-name plan_granular.yaml ckpt_base_path="$BASELINE_CKPTS" "hydra.run.dir=plan_outputs/granular-$model-$mask" +baseline="$model" goal_source=dset seed=99 n_evals=10 planner.max_iter=3 planner.sub_planner.opt_steps=30 planner.sub_planner.use_cost_mask="$mask"
+    python evaluate_flex.py --config-name plan_granular.yaml ckpt_base_path="$BASELINE_CKPTS" "hydra.run.dir=plan_outputs/granular-$model-$mask" +baseline="$model" seed=99 n_evals=10 planner.max_iter=3 planner.sub_planner.opt_steps=30 planner.sub_planner.use_cost_mask="$mask"
   done
 done
 ```
