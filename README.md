@@ -43,7 +43,7 @@ The released Push-T checkpoint uses the logged learning-rate switch after Ep 5. 
 
 ## Evaluate
 
-Run all tasks from the repository root. The default cost is dense. PointMaze uses the DINO-WM planning configuration from the main table. Push-T, Wall, Rope, and Granular use the DDP-WM-derived benchmark configurations.
+Run all tasks from the repository root. Each task config allows up to three MPC rounds. The default cost is dense. PointMaze uses the DINO-WM planning configuration from the main table. Push-T, Wall, Rope, and Granular use the DDP-WM-derived benchmark configurations.
 
 ```bash
 export WANDB_MODE=disabled

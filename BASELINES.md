@@ -1,6 +1,6 @@
 # DINO-WM and DDP-WM baseline reproduction
 
-Download the [baseline evaluation source archive](https://github.com/bluedog-1/RESPA-WM/releases/download/v0.1.0/baseline-evaluation-source.tar.gz), [DINO-WM weights](https://github.com/bluedog-1/RESPA-WM/releases/download/v0.1.0/dino-wm-baseline-checkpoints.tar), and [DDP-WM weights](https://github.com/bluedog-1/RESPA-WM/releases/download/v0.1.0/ddp-wm-baseline-checkpoints.tar) from the private release. The [manifest](baseline-checkpoint-manifest.json) lists the SHA-256 for each of the ten checkpoint files. The archives preserve the weights used in the main table and include portable Hydra configs.
+Download the [baseline evaluation source archive](https://github.com/bluedog-1/RESPA-WM/releases/download/v0.1.0/baseline-evaluation-source-mpc3.tar.gz), [DINO-WM weights](https://github.com/bluedog-1/RESPA-WM/releases/download/v0.1.0/dino-wm-baseline-checkpoints.tar), and [DDP-WM weights](https://github.com/bluedog-1/RESPA-WM/releases/download/v0.1.0/ddp-wm-baseline-checkpoints.tar) from the private release. The [manifest](baseline-checkpoint-manifest.json) lists the SHA-256 for each of the ten checkpoint files. The archives preserve the weights used in the main table and include portable Hydra configs.
 
 - DINO-WM PointMaze, Push-T, and Wall use the original authors' published weights (Ep 10, 2, and 65, respectively). DINO-WM Rope and Granular use the DDP-WM authors' H=1 retrained ViT weights (Ep 100). [DINO-WM checkpoints](https://github.com/gaoyuezhou/dino_wm#pre-trained-model-checkpoints) · [DDP-WM weight release](https://huggingface.co/yinkx3/ddp-wm)
 - DDP-WM uses the published weights for all five tasks. The source archive includes the DDP-WM planner and our continuous PyFleX execution code for Rope and Granular. [DDP-WM code](https://github.com/HCPLab-SYSU/DDP-WM)
@@ -11,7 +11,7 @@ The DINO-WM source bundle is based on [DINO-WM 0a9492f](https://github.com/gaoyu
 ## Unpack
 
 ```bash
-tar -xf baseline-evaluation-source.tar.gz
+tar -xf baseline-evaluation-source-mpc3.tar.gz
 tar -xf dino-wm-baseline-checkpoints.tar
 tar -xf ddp-wm-baseline-checkpoints.tar
 export BASELINE_CKPTS="$PWD/checkpoints"
@@ -22,12 +22,12 @@ ln -s wall_single "$BASELINE_CKPTS/outputs/dinowm_wall"
 
 ## PointMaze, Push-T, and Wall
 
-Run the following from `baseline-code/DINO-WM`. The main table uses the no-mask DINO-WM planner, 50 tasks, and up to six MPC rounds.
+Run the following from `baseline-code/DINO-WM`. Use the no-mask DINO-WM planner with 50 tasks and up to three MPC rounds. In the historical Wall log, DINO-WM reached 90% after round 3 and 92% after round 6.
 
 ```bash
-python plan.py --config-name plan_point_maze.yaml ckpt_base_path="$BASELINE_CKPTS" model_name=point_maze model_epoch=latest n_plot_samples=0 planner.max_iter=6 planner.sub_planner.eval_every=10
-python plan.py --config-name plan_pusht.yaml ckpt_base_path="$BASELINE_CKPTS" model_name=pusht model_epoch=latest n_plot_samples=0 planner.max_iter=6 planner.sub_planner.eval_every=30
-python plan.py --config-name plan_wall.yaml ckpt_base_path="$BASELINE_CKPTS" model_name=wall_single model_epoch=latest n_plot_samples=0 planner.max_iter=6 planner.sub_planner.eval_every=10
+python plan.py --config-name plan_point_maze.yaml ckpt_base_path="$BASELINE_CKPTS" model_name=point_maze model_epoch=latest n_plot_samples=0 planner.max_iter=3 planner.sub_planner.eval_every=10
+python plan.py --config-name plan_pusht.yaml ckpt_base_path="$BASELINE_CKPTS" model_name=pusht model_epoch=latest n_plot_samples=0 planner.max_iter=3 planner.sub_planner.eval_every=30
+python plan.py --config-name plan_wall.yaml ckpt_base_path="$BASELINE_CKPTS" model_name=wall_single model_epoch=latest n_plot_samples=0 planner.max_iter=3 planner.sub_planner.eval_every=10
 ```
 
 For DDP-WM, run the following from `baseline-code/DDP-WM`. The main table uses 50 tasks and up to three rounds. Substitute `true` for `false` for the masked conditions. The rigid-body metric is `final_eval/success_rate`.
